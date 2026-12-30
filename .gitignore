@@ -1,0 +1,9 @@
+_pycache_/
+.ipynb_checkpoints/
+.venv/
+venv/
+data-project/
+.env
+
+olist_satisfaction_rf_model.pkl
+dataset/
