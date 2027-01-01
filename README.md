@@ -1,44 +1,96 @@
-# Olist Customer Satisfaction Prediction
+# Olist Customer Satisfaction Predictor
 
-This project predicts whether a customer is likely to be satisfied with a delivered order, using data from Olist, a Brazilian e-commerce platform.
+A Streamlit web app that predicts whether a customer is likely to be satisfied with a delivered order, using a Random Forest classifier trained on Olist e-commerce data from Brazil.
 
 **Live app:** https://olist-customer-satisfaction-sn6ecnagqhgxe688kmsx6z.streamlit.app/
 
-## What it predicts
+**Note:** This project is for learning and demonstration. Predictions are estimates and can be wrong.
 
-| Result | Review score |
-|---|---|
-| Satisfied | 4 or 5 stars |
-| Not satisfied | 1 to 3 stars |
+## Features
 
-## Inputs
+- Simple web form for entering order details
+- Random Forest model with a saved preprocessor
+- Predicts satisfied or not satisfied, with the model's score
+- Runs online or on your own computer
 
-- Item price, freight cost, total paid, installments and payment type
-- Product category and weight
-- Delivery time and days early or late
-- Seller state and customer state
+## Tech Stack
 
-## Model
+- Python 3.13
+- Streamlit
+- scikit-learn 1.10.0
+- pandas, NumPy, joblib
 
-A random forest classifier. Numeric features are imputed and scaled, and categorical features are one-hot encoded.
+## Project Structure
 
-## Files
+```
+olist-customer-satisfaction/
+├── app.py                            # Streamlit application
+├── preprocessor.pkl                  # Saved data preparation steps
+├── olist_satisfaction_rf_model.pkl   # Trained model (compressed)
+├── requirements.txt                  # Python dependencies
+├── README.md                         # Project documentation
+└── scripts/                          # Analysis and modelling notebooks
+```
 
-- `app.py`: the Streamlit app
-- `preprocessor.pkl`: prepares the input data
-- `olist_satisfaction_rf_model.pkl`: the trained model (compressed)
-- `scripts/`: notebooks for analysis and modelling
-- `requirements.txt`: Python packages needed
+## Getting Started
 
-## Dataset
-
-The data is not included in this repository. Download the [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle.
-
-## Run it locally
+You need Python 3.13 and Git.
 
 ```bash
 git clone https://github.com/ifeanyiokeke570-cell/olist-customer-satisfaction.git
 cd olist-customer-satisfaction
+python -m venv data-project
+source data-project/Scripts/activate
 pip install -r requirements.txt
+```
+
+These commands are for Git Bash on Windows. On macOS or Linux, use `python3 -m venv data-project` and `source data-project/bin/activate`.
+
+## Run the App
+
+```bash
 streamlit run app.py
 ```
+
+The app opens in your browser. Press `Ctrl+C` in the terminal to stop it.
+
+## Input Features
+
+| Feature | Type | Description |
+|---|---|---|
+| price | Numeric | Item price (R$) |
+| freight_value | Numeric | Freight cost (R$) |
+| delivery_days | Numeric | Days from purchase to delivery |
+| delay_days | Numeric | Days late (negative means early) |
+| product_weight_g | Numeric | Product weight in grams |
+| payment_installments | Numeric | Number of installments |
+| payment_value | Numeric | Total paid (R$) |
+| product_category_name_english | Categorical | Product category |
+| seller_state | Categorical | Seller's state |
+| customer_state | Categorical | Customer's state |
+| payment_type | Categorical | Payment method |
+
+## How It Works
+
+1. The app loads the model and preprocessor once and caches them.
+2. Your inputs are placed in a single row.
+3. The preprocessor fills any missing values, scales the numbers and one-hot encodes the categories.
+4. The model predicts the result.
+
+| Prediction | Meaning | Review score |
+|---|---|---|
+| 1 | Satisfied | 4 or 5 stars |
+| 0 | Not satisfied | 1 to 3 stars |
+
+## Dataset
+
+[Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle. The data is not included in this repository.
+
+## Troubleshooting
+
+- **`streamlit: command not found`:** activate the environment, or run `python -m streamlit run app.py`.
+- **Error while loading the model:** install the scikit-learn version listed in `requirements.txt`.
+
+## Author
+
+Ifeanyi Okeke
