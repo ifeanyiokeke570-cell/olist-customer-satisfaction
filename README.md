@@ -91,7 +91,7 @@ Tested on 23,123 orders, the Random Forest reached **83% accuracy**. Always gues
 | Not satisfied (1 to 3 stars) | 0.72 | 0.52 | 0.60 |
 | Satisfied (4 or 5 stars) | 0.85 | 0.93 | 0.89 |
 
-The model finds about half of the unsatisfied customers, so improving this is the next step.
+Note: rows from the same order may appear in both training and test data, so these scores may be optimistic.
 
 ## Dataset
 
