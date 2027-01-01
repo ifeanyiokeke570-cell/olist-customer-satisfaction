@@ -82,6 +82,17 @@ The app opens in your browser. Press `Ctrl+C` in the terminal to stop it.
 | 1 | Satisfied | 4 or 5 stars |
 | 0 | Not satisfied | 1 to 3 stars |
 
+## Results
+
+Tested on 23,123 orders, the Random Forest reached **83% accuracy**. Always guessing "satisfied" would score about 75% on the same data.
+
+| Class | Precision | Recall | F1-score |
+|---|---|---|---|
+| Not satisfied (1 to 3 stars) | 0.72 | 0.52 | 0.60 |
+| Satisfied (4 or 5 stars) | 0.85 | 0.93 | 0.89 |
+
+The model finds about half of the unsatisfied customers, so improving this is the next step.
+
 ## Dataset
 
 [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) from Kaggle. The data is not included in this repository.
